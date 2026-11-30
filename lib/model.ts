@@ -579,12 +579,18 @@ export function farmSteps(p: SnapshotProtocol, age: number | null): FarmStep[] {
   return steps;
 }
 
-/** The whole farm economics of one row: capital, hours, the value the share implies and the rate. */
+/**
+ * The whole farm economics of one row: capital, hours, the value a qualifying wallet could see and the
+ * rate that works out to. The two planning assumptions are stated on the page, never hidden in a number:
+ * 5% of the implied value reaching the community pool, and 20,000 wallets qualifying for it.
+ */
 export function farmEconomics(implied: number, share: number, p: SnapshotProtocol, age: number | null): { capital: number; hours: number; upside: number; per_hour: number } {
   const capital = capitalFor(p);
   const hold = holdDaysFor(age);
   const hours = round(0.5 + Math.max(2, Math.round(hold / 7)) * (10 / 60) + 0.5, 2);
-  const upside = Math.round(implied * share * 0.02);
+  const poolShare = 0.05;
+  const wallets = 20_000;
+  const upside = Math.max(1, Math.round((implied * share * poolShare) / wallets));
   return { capital, hours, upside, per_hour: Math.round(upside / Math.max(1, hours)) };
 }
 

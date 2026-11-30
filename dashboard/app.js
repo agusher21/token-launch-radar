@@ -165,7 +165,7 @@
         '<td class="num">' + age(r.age_days) + '</td>' +
         '<td class="val">' + usd(r.implied_value_usd) + '<span class="x">×' + mult(r.implied_multiple) + '</span></td>' +
         '<td class="num"><span class="share">' + pct(r.launch_share) + '</span> <span class="bar"><i style="width:' + Math.round(r.launch_share * 100) + '%"></i></span></td>' +
-        '<td class="num" style="color:' + (net >= 400 ? 'var(--teal)' : net >= 120 ? 'var(--ink)' : 'var(--ink-3)') + '">' + usd(net) + '/h</td>' +
+        '<td class="num" style="color:' + (net >= 40 ? 'var(--teal)' : net >= 15 ? 'var(--ink)' : 'var(--ink-3)') + '">' + (net < 1 ? '&lt;$1' : usd(net)) + '/h</td>' +
       '</tr>'
     );
   }
@@ -235,9 +235,9 @@
             '<div class="econ">' +
               '<div><div class="k">Capital at risk</div><div class="v">' + usd(r.farm_capital_usd) + '</div></div>' +
               '<div><div class="k">Your hours</div><div class="v">' + r.farm_hours.toFixed(1) + ' h</div></div>' +
-              '<div><div class="k">Share of the value</div><div class="v good">' + usd(r.farm_upside_usd) + '</div></div>' +
+              '<div><div class="k">One wallet\'s slice</div><div class="v good">' + usd(r.farm_upside_usd) + '</div></div>' +
             '</div>' +
-            '<p class="note">' + usd(r.farm_per_hour) + ' an hour: the ' + pct(r.launch_share) + ' empirical share of protocols in its cell that record a token, times 2% of the implied value, over the hours the plan costs. A yardstick between protocols, never a promise.</p>' +
+            '<p class="note">' + usd(r.farm_upside_usd) + ' is the planning slice for one qualifying wallet: the ' + pct(r.launch_share) + ' empirical share of its TVL and age cell that records a token, 5% of the implied value reaching a community pool, split across 20,000 wallets — about ' + usd(r.farm_per_hour) + ' an hour of the work the plan costs. Two stated assumptions to compare protocols by, never a promise.</p>' +
           '</section>' +
           '<section class="card"><h2>What the market pays for comparable protocols</h2><p class="note">The five live protocols closest in TVL' + (r.category ? ' in ' + esc(r.category) : '') + ', and the multiple the market actually gives their TVL.</p>' +
             '<table class="compact"><thead><tr><th>Protocol</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">×TVL</th></tr></thead><tbody>' +
